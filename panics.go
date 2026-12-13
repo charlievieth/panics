@@ -175,8 +175,7 @@ func (e *Error) First() bool { return e.ID() == 1 }
 // If writing a panic at program exit w should be [os.Stderr] to match the
 // default behavior.
 func (e *Error) WriteTo(w io.Writer) (int64, error) {
-	var suffix string
-	n, err := fmt.Fprintf(w, "panic: %v%s\n\n%s\n", e.value, suffix, e.stack)
+	n, err := fmt.Fprintf(w, "panic: %v\n\n%s\n", e.value, e.stack)
 	return int64(n), err
 }
 
